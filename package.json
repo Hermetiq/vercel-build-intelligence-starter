@@ -1,0 +1,14 @@
+{
+  "name": "hermetiq-vercel-build-intelligence-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Bazel-built static app with a release gate and optional Hermetiq build reporting.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/build.test.mjs"
+  },
+  "devDependencies": {
+    "@bazel/bazelisk": "1.28.1"
+  }
+}

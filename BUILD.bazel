@@ -1,0 +1,22 @@
+load(":release_gate.bzl", "release_gate_test")
+
+# This is a separate Bazel workspace. Keep every deployable file declared here.
+genrule(
+    name = "site",
+    srcs = [
+        "src/index.html",
+        "src/styles.css",
+    ],
+    outs = [
+        "site/index.html",
+        "site/styles.css",
+    ],
+    cmd = "mkdir -p $(@D)/site && cp $(execpath src/index.html) $(@D)/site/index.html && cp $(execpath src/styles.css) $(@D)/site/styles.css",
+    visibility = ["//visibility:public"],
+)
+
+release_gate_test(
+    name = "release_gate_test",
+    size = "small",
+    state = "release-state.txt",
+)

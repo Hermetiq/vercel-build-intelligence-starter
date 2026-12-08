@@ -1,0 +1,9 @@
+node_modules/
+bazel-*
+.bazel-cache/
+dist/
+.artifacts/
+.bazelrc.hermetiq
+.env
+.env.*
+!.env.example
